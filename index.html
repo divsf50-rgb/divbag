@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIVA BAG STORE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- HALAMAN DAFTAR DAN LOGIN -->
+<section id="authPage" class="auth-page">
+    <div class="auth-card">
+        <h1>DIVA BAG STORE</h1>
+        <p>Find Your Favorite Bag 💙</p>
+
+        <div class="auth-tabs">
+            <button id="registerTab" class="active" onclick="showRegister()">Daftar</button>
+            <button id="loginTab" onclick="showLogin()">Login</button>
+        </div>
+
+        <!-- FORM DAFTAR -->
+        <form id="registerForm">
+            <h2>Buat Akun</h2>
+
+            <label>Nama Lengkap</label>
+            <input type="text" id="registerName" placeholder="Masukkan nama lengkap" required>
+
+            <label>Password</label>
+            <input type="password" id="registerPassword" placeholder="Buat password" minlength="4" required>
+
+            <button type="submit" class="main-btn">Daftar Sekarang</button>
+
+            <p class="switch-text">
+                Sudah punya akun?
+                <span onclick="showLogin()">Login</span>
+            </p>
+        </form>
+
+        <!-- FORM LOGIN -->
+        <form id="loginForm" class="hidden">
+            <h2>Selamat Datang!</h2>
+
+            <label>Nama Lengkap</label>
+            <input type="text" id="loginName" placeholder="Masukkan nama lengkap" required>
+
+            <label>Password</label>
+            <input type="password" id="loginPassword" placeholder="Masukkan password" required>
+
+            <button type="submit" class="main-btn">Login</button>
+
+            <p class="switch-text">
+                Belum punya akun?
+                <span onclick="showRegister()">Daftar</span>
+            </p>
+        </form>
+
+        <p id="authMessage"></p>
+    </div>
+</section>
+
+
+<!-- HALAMAN UTAMA TOKO -->
+<div id="storePage" class="hidden">
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="header-inner">
+            <h2 class="logo">DIVA BAG STORE</h2>
+
+            <nav class="nav-menu">
+                <a href="#beranda">Beranda</a>
+                <a href="#kategori">Kategori</a>
+                <a href="#produk">Produk</a>
+                <a href="#promo">Promo</a>
+                <a href="#tentang">Tentang</a>
+                <a href="#kontak">Kontak</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="cart-button" onclick="toggleCart()">
+                    🛒 Keranjang (<span id="cartCount">0</span>)
+                </button>
+
+                <button class="logout-button" onclick="logout()">Keluar</button>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- BERANDA -->
+    <section class="hero" id="beranda">
+        <div class="hero-content">
+            <p class="small-title">WELCOME TO DIVA BAG STORE</p>
+
+            <h1>Tampil Cantik dan Percaya Diri dengan Tas Favoritmu</h1>
+
+            <p>
+                Temukan berbagai pilihan tas cantik, elegan, dan berkualitas
+                untuk menemani setiap aktivitasmu.
+            </p>
+
+            <a href="#produk" class="primary-btn">Belanja Sekarang</a>
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=700"
+                alt="Koleksi tas">
+        </div>
+    </section>
+
+
+    <!-- KATEGORI -->
+    <section class="section" id="kategori">
+        <div class="section-heading">
+            <p>OUR COLLECTION</p>
+            <h2>Kategori Tas</h2>
+            <span>Pilih kategori tas favoritmu</span>
+        </div>
+
+        <div class="category-grid">
+
+            <div class="category-card" onclick="filterCategory('Sling Bag')">
+                <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=400" alt="Sling Bag">
+                <h3>Sling Bag</h3>
+            </div>
+
+            <div class="category-card" onclick="filterCategory('Tote Bag')">
+                <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?w=400" alt="Tote Bag">
+                <h3>Tote Bag</h3>
+            </div>
+
+            <div class="category-card" onclick="filterCategory('Hand Bag')">
+                <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400" alt="Hand Bag">
+                <h3>Hand Bag</h3>
+            </div>
+
+            <div class="category-card" onclick="filterCategory('Backpack')">
+                <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400" alt="Backpack">
+                <h3>Backpack</h3>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- PRODUK -->
+    <section class="section" id="produk">
+        <div class="section-heading">
+            <p>BEST PRODUCT</p>
+            <h2>Produk Pilihan</h2>
+            <span>Temukan tas yang cocok untuk gaya kamu</span>
+        </div>
+
+        <div class="product-tools">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Cari nama tas..."
+                oninput="searchProducts()">
+
+            <button onclick="showAllProducts()">Semua Produk</button>
+        </div>
+
+        <div class="product-grid" id="productList"></div>
+    </section>
+
+
+    <!-- PROMO -->
+    <section class="promo-banner" id="promo">
+        <div>
+            <p>SPECIAL OFFER</p>
+            <h2>Promo Spesial DIVA BAG STORE!</h2>
+            <p>
+                Saatnya tampil lebih stylish dengan koleksi tas favoritmu.
+                Temukan pilihan tas menarik dengan harga terbaik.
+            </p>
+
+            <a href="#produk" class="primary-btn">Lihat Produk</a>
+        </div>
+    </section>
+
+
+    <!-- TENTANG -->
+    <section class="section" id="tentang">
+        <div class="section-heading">
+            <p>ABOUT US</p>
+            <h2>Tentang DIVA BAG STORE</h2>
+        </div>
+
+        <div class="about-content">
+            <p>
+                DIVA BAG STORE merupakan toko online yang menyediakan
+                berbagai pilihan tas dengan model menarik, modern,
+                dan elegan. Kami hadir untuk membantu kamu menemukan
+                tas yang sesuai dengan kebutuhan dan gaya sehari-hari.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- KONTAK -->
+    <section class="section" id="kontak">
+        <div class="section-heading">
+            <p>CONTACT US</p>
+            <h2>Hubungi Kami</h2>
+            <span>Kami senang bisa membantu kamu.</span>
+        </div>
+
+        <div class="contact-card">
+            <h3>DIVA BAG STORE</h3>
+            <p>💙 Belanja tas jadi lebih mudah dan menyenangkan.</p>
+            <p>Instagram: @divabagstore</p>
+        </div>
+    </section>
+
+
+    <!-- KERANJANG -->
+    <div id="cartPanel" class="cart-panel hidden">
+        <div class="cart-header">
+            <h2>Keranjang Belanja</h2>
+            <button onclick="toggleCart()">✕</button>
+        </div>
+
+        <div id="cartItems"></div>
+
+        <div class="cart-total">
+            <h3>Total: <span id="cartTotal">Rp0</span></h3>
+            <button class="main-btn" onclick="checkout()">Checkout</button>
+        </div>
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <h3>DIVA BAG STORE</h3>
+        <p>Find Your Favorite Bag 💙</p>
+        <p>© 2026 DIVA BAG STORE. All Rights Reserved.</p>
+    </footer>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+<script>
+
+// ================= AKUN PENGGUNA =================
+
+function showRegister() {
+    document.getElementById("registerForm").classList.remove("hidden");
+    document.getElementById("loginForm").classList.add("hidden");
+
+    document.getElementById("registerTab").classList.add("active");
+    document.getElementById("loginTab").classList.remove("active");
+
+    document.getElementById("authMessage").innerText = "";
+}
+
+function showLogin() {
+    document.getElementById("loginForm").classList.remove("hidden");
+    document.getElementById("registerForm").classList.add("hidden");
+
+    document.getElementById("loginTab").classList.add("active");
+    document.getElementById("registerTab").classList.remove("active");
+
+    document.getElementById("authMessage").innerText = "";
+}
+
+
+// PROSES DAFTAR
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("registerName").value.trim();
+    const password = document.getElementById("registerPassword").value;
+
+    if (!name || !password) {
+        alert("Nama dan password harus diisi!");
+        return;
+    }
+
+    const account = {
+        name: name,
+        password: password
+    };
+
+    localStorage.setItem("divaAccount", JSON.stringify(account));
+
+    alert("Pendaftaran berhasil! Silakan login.");
+
+    this.reset();
+    showLogin();
+});
+
+
+// PROSES LOGIN
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("loginName").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    const account = JSON.parse(localStorage.getItem("divaAccount"));
+
+    if (account && name === account.name && password === account.password) {
+
+        document.getElementById("authPage").classList.add("hidden");
+        document.getElementById("storePage").classList.remove("hidden");
+
+        this.reset();
+
+    } else {
+        document.getElementById("authMessage").innerText =
+            "Nama atau password salah! Silakan coba lagi.";
+    }
+});
+
+
+// LOGOUT
+function logout() {
+    document.getElementById("storePage").classList.add("hidden");
+    document.getElementById("authPage").classList.remove("hidden");
+
+    showLogin();
+}
+
+
+// ================= DATA PRODUK =================
+
+const products = [
+    {
+        id: 1,
+        name: "Elegant Sling Bag",
+        category: "Sling Bag",
+        price: 125000,
+        image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=500"
+    },
+    {
+        id: 2,
+        name: "Classic Tote Bag",
+        category: "Tote Bag",
+        price: 95000,
+        image: "https://images.unsplash.com/photo-1544816155-12df9643f363?w=500"
+    },
+    {
+        id: 3,
+        name: "Luxury Hand Bag",
+        category: "Hand Bag",
+        price: 175000,
+        image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500"
+    },
+    {
+        id: 4,
+        name: "Daily Backpack",
+        category: "Backpack",
+        price: 145000,
+        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"
+    },
+    {
+        id: 5,
+        name: "Mini Sling Bag",
+        category: "Sling Bag",
+        price: 110000,
+        image: "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=500"
+    },
+    {
+        id: 6,
+        name: "Premium Tote Bag",
+        category: "Tote Bag",
+        price: 135000,
+        image: "https://images.unsplash.com/photo-1591561954557-26941169b49e?w=500"
+    },
+    {
+        id: 7,
+        name: "Modern Hand Bag",
+        category: "Hand Bag",
+        price: 185000,
+        image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500"
+    },
+    {
+        id: 8,
+        name: "Casual Backpack",
+        category: "Backpack",
+        price: 155000,
+        image: "https://images.unsplash.com/photo-1622560480654-d96214fdc887?w=500"
+    }
+];
+
+
+// FORMAT RUPIAH
+function rupiah(number) {
+    return "Rp" + number.toLocaleString("id-ID");
+}
+
+
+// TAMPILKAN PRODUK
+function displayProducts(data) {
+    const productList = document.getElementById("productList");
+
+    productList.innerHTML = "";
+
+    if (data.length === 0) {
+        productList.innerHTML = "<p class='empty-state'>Produk tidak ditemukan.</p>";
+        return;
+    }
+
+    data.forEach(product => {
+        productList.innerHTML += `
+            <div class="product-card">
+                <img src="${product.image}" alt="${product.name}">
+
+                <div class="product-info">
+                    <p>${product.category}</p>
+                    <h3>${product.name}</h3>
+                    <h4 class="product-price">${rupiah(product.price)}</h4>
+
+                    <button onclick="addToCart(${product.id})">
+                        Tambah ke Keranjang
+                    </button>
+                </div>
+            </div>
+        `;
+    });
+}
+
+
+// TAMPILKAN SEMUA PRODUK
+function showAllProducts() {
+    document.getElementById("searchInput").value = "";
+    displayProducts(products);
+}
+
+
+// FILTER KATEGORI
+function filterCategory(category) {
+    const filtered = products.filter(product =>
+        product.category === category
+    );
+
+    displayProducts(filtered);
+
+    document.getElementById("produk").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+
+// PENCARIAN PRODUK
+function searchProducts() {
+    const keyword = document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    const filtered = products.filter(product =>
+        product.name.toLowerCase().includes(keyword) ||
+        product.category.toLowerCase().includes(keyword)
+    );
+
+    displayProducts(filtered);
+}
+
+
+// ================= KERANJANG =================
+
+let cart = [];
+
+
+// TAMBAH KE KERANJANG
+function addToCart(id) {
+    const product = products.find(item => item.id === id);
+
+    const existing = cart.find(item => item.id === id);
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            ...product,
+            quantity: 1
+        });
+    }
+
+    updateCart();
+
+    alert(product.name + " berhasil ditambahkan ke keranjang!");
+}
+
+
+// UPDATE KERANJANG
+function updateCart() {
+    const cartItems = document.getElementById("cartItems");
+
+    cartItems.innerHTML = "";
+
+    let total = 0;
+    let count = 0;
+
+    cart.forEach(item => {
+        total += item.price * item.quantity;
+        count += item.quantity;
+
+        cartItems.innerHTML += `
+            <div class="cart-item">
+                <img src="${item.image}" alt="${item.name}">
+
+                <div>
+                    <h4>${item.name}</h4>
+                    <p>${rupiah(item.price)}</p>
+
+                    <div class="quantity-controls">
+                        <button onclick="changeQuantity(${item.id}, -1)">-</button>
+                        <span>${item.quantity}</span>
+                        <button onclick="changeQuantity(${item.id}, 1)">+</button>
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+
+    if (cart.length === 0) {
+        cartItems.innerHTML = "<p>Keranjang masih kosong.</p>";
+    }
+
+    document.getElementById("cartCount").innerText = count;
+    document.getElementById("cartTotal").innerText = rupiah(total);
+}
+
+
+// UBAH JUMLAH BARANG
+function changeQuantity(id, amount) {
+    const item = cart.find(product => product.id === id);
+
+    if (!item) return;
+
+    item.quantity += amount;
+
+    if (item.quantity <= 0) {
+        cart = cart.filter(product => product.id !== id);
+    }
+
+    updateCart();
+}
+
+
+// BUKA TUTUP KERANJANG
+function toggleCart() {
+    document.getElementById("cartPanel").classList.toggle("hidden");
+}
+
+
+// CHECKOUT
+function checkout() {
+    if (cart.length === 0) {
+        alert("Keranjang kamu masih kosong!");
+        return;
+    }
+
+    const total = cart.reduce((sum, item) =>
+        sum + item.price * item.quantity, 0
+    );
+
+    const confirmation = confirm(
+        "Total belanja kamu: " + rupiah(total) +
+        "\nApakah kamu ingin melanjutkan checkout?"
+    );
+
+    if (confirmation) {
+        alert("Checkout berhasil! Terima kasih sudah berbelanja di DIVA BAG STORE 💙");
+
+        cart = [];
+        updateCart();
+        toggleCart();
+    }
+}
+
+
+// TAMPILKAN PRODUK SAAT HALAMAN DIBUKA
+displayProducts(products);
+updateCart();
+
+</script>
+
+</body>
+</html>
